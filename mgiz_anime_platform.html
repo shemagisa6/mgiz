@@ -1,0 +1,217 @@
+
+<style>
+@import url('https://fonts.googleapis.com/css2?family=Syne:wght@400;700;800&family=Noto+Sans+JP:wght@300;400;700&display=swap');
+*{box-sizing:border-box;margin:0;padding:0}
+:root{
+--bg:#0a0a0f;--surface:#13131a;--card:#1a1a25;--border:#ffffff14;
+--accent:#e63946;--accent2:#ff6b6b;--gold:#ffd166;
+--text:#f0f0ff;--muted:#8888aa;--pill:#ffffff08;
+}
+body{background:var(--bg);color:var(--text);font-family:'Noto Sans JP',sans-serif;min-height:100vh;overflow-x:hidden}
+.hero{position:relative;padding:0;min-height:380px;display:flex;flex-direction:column;justify-content:flex-end;overflow:hidden}
+.hero-bg{position:absolute;inset:0;background:linear-gradient(135deg,#0a0a0f 0%,#1a0520 40%,#0d1a2e 100%);z-index:0}
+.hero-grid{position:absolute;inset:0;background-image:linear-gradient(var(--border) 1px,transparent 1px),linear-gradient(90deg,var(--border) 1px,transparent 1px);background-size:40px 40px;z-index:1;opacity:.4}
+.hero-glow{position:absolute;top:-80px;right:-80px;width:500px;height:500px;background:radial-gradient(circle,#e6394620 0%,transparent 70%);z-index:2}
+.hero-glow2{position:absolute;bottom:-60px;left:100px;width:300px;height:300px;background:radial-gradient(circle,#3a1e6d30 0%,transparent 70%);z-index:2}
+.hero-content{position:relative;z-index:10;padding:2.5rem 2rem 2rem}
+.logo{font-family:'Syne',sans-serif;font-weight:800;font-size:52px;letter-spacing:-2px;line-height:1}
+.logo span{color:var(--accent)}
+.hero-sub{font-size:13px;color:var(--muted);letter-spacing:3px;text-transform:uppercase;margin-top:4px;font-weight:300}
+.hero-tags{display:flex;flex-wrap:wrap;gap:8px;margin-top:1.5rem}
+.tag{background:var(--pill);border:0.5px solid var(--border);border-radius:20px;padding:5px 14px;font-size:12px;color:var(--muted);cursor:pointer;transition:all .2s}
+.tag:hover,.tag.active{background:#e6394618;border-color:#e6394640;color:var(--accent2)}
+.hero-cta{display:flex;gap:12px;margin-top:1.5rem;flex-wrap:wrap}
+.btn-primary{background:var(--accent);color:#fff;border:none;padding:10px 22px;border-radius:8px;font-size:13px;font-weight:700;cursor:pointer;font-family:'Syne',sans-serif;letter-spacing:1px;transition:all .2s}
+.btn-primary:hover{background:var(--accent2);transform:translateY(-1px)}
+.btn-sec{background:transparent;color:var(--text);border:0.5px solid #ffffff30;padding:10px 22px;border-radius:8px;font-size:13px;cursor:pointer;font-family:'Syne',sans-serif;transition:all .2s}
+.btn-sec:hover{border-color:#ffffff60;background:#ffffff08}
+.section{padding:1.5rem 2rem}
+.section-title{font-family:'Syne',sans-serif;font-size:11px;letter-spacing:3px;text-transform:uppercase;color:var(--muted);margin-bottom:1rem;display:flex;align-items:center;gap:8px}
+.section-title::after{content:'';flex:1;height:0.5px;background:var(--border)}
+.features-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(180px,1fr));gap:12px}
+.feat{background:var(--card);border:0.5px solid var(--border);border-radius:12px;padding:1.1rem;transition:all .2s;cursor:default}
+.feat:hover{border-color:#e6394630;background:#1e1a28;transform:translateY(-2px)}
+.feat-icon{font-size:20px;margin-bottom:10px;display:block}
+.feat-title{font-family:'Syne',sans-serif;font-size:13px;font-weight:700;color:var(--text);margin-bottom:4px}
+.feat-desc{font-size:11px;color:var(--muted);line-height:1.5}
+.feat-badge{display:inline-block;background:#e6394618;color:var(--accent);font-size:10px;padding:2px 8px;border-radius:10px;margin-top:6px;border:0.5px solid #e6394630}
+.anime-row{display:grid;grid-template-columns:repeat(auto-fill,minmax(110px,1fr));gap:10px;margin-top:0}
+.anime-card{background:var(--card);border-radius:8px;overflow:hidden;border:0.5px solid var(--border);cursor:pointer;transition:all .2s;position:relative}
+.anime-card:hover{border-color:#e6394640;transform:translateY(-3px)}
+.anime-thumb{height:140px;display:flex;align-items:center;justify-content:center;font-size:32px;position:relative;overflow:hidden}
+.anime-thumb::after{content:'';position:absolute;bottom:0;left:0;right:0;height:40px;background:linear-gradient(transparent,var(--card))}
+.anime-info{padding:8px 8px 10px}
+.anime-name{font-size:11px;font-weight:700;color:var(--text);white-space:nowrap;overflow:hidden;text-overflow:ellipsis;font-family:'Syne',sans-serif}
+.anime-meta{font-size:10px;color:var(--muted);margin-top:2px}
+.score{color:var(--gold);font-size:10px;margin-top:2px}
+.pillars{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:12px}
+.pillar{background:var(--card);border:0.5px solid var(--border);border-radius:12px;padding:1.2rem;position:relative;overflow:hidden}
+.pillar::before{content:'';position:absolute;top:0;left:0;right:0;height:2px}
+.pillar.p1::before{background:var(--accent)}
+.pillar.p2::before{background:#3a86ff}
+.pillar.p3::before{background:#06d6a0}
+.pillar.p4::before{background:var(--gold)}
+.pillar-num{font-family:'Syne',sans-serif;font-size:32px;font-weight:800;opacity:.08;position:absolute;top:8px;right:16px;color:var(--text)}
+.pillar-icon{font-size:18px;margin-bottom:8px}
+.pillar-title{font-family:'Syne',sans-serif;font-size:14px;font-weight:700;margin-bottom:6px}
+.pillar-items{list-style:none}
+.pillar-items li{font-size:11px;color:var(--muted);padding:3px 0;display:flex;align-items:center;gap:6px}
+.pillar-items li::before{content:'›';color:var(--accent);font-size:14px}
+.stat-row{display:grid;grid-template-columns:repeat(auto-fit,minmax(120px,1fr));gap:10px}
+.stat{background:var(--card);border:0.5px solid var(--border);border-radius:10px;padding:1rem;text-align:center}
+.stat-val{font-family:'Syne',sans-serif;font-size:24px;font-weight:800;color:var(--accent)}
+.stat-label{font-size:11px;color:var(--muted);margin-top:2px}
+.nav{display:flex;align-items:center;justify-content:space-between;padding:.9rem 2rem;border-bottom:0.5px solid var(--border);position:sticky;top:0;z-index:100;background:rgba(10,10,15,.9);backdrop-filter:blur(12px)}
+.nav-logo{font-family:'Syne',sans-serif;font-weight:800;font-size:20px;letter-spacing:-1px}
+.nav-logo span{color:var(--accent)}
+.nav-links{display:flex;gap:20px}
+.nav-link{font-size:12px;color:var(--muted);cursor:pointer;transition:color .2s;letter-spacing:.5px}
+.nav-link:hover{color:var(--text)}
+.nav-right{display:flex;gap:8px;align-items:center}
+.notif-dot{width:6px;height:6px;background:var(--accent);border-radius:50%;display:inline-block}
+.roadmap{display:flex;flex-direction:column;gap:8px}
+.rm-item{display:flex;align-items:center;gap:12px;background:var(--card);border:0.5px solid var(--border);border-radius:8px;padding:.8rem 1rem}
+.rm-phase{font-family:'Syne',sans-serif;font-size:10px;font-weight:700;letter-spacing:2px;color:var(--muted);min-width:64px}
+.rm-desc{font-size:12px;color:var(--text);flex:1}
+.rm-status{font-size:10px;padding:3px 10px;border-radius:10px}
+.s-plan{background:#3a86ff18;color:#3a86ff;border:0.5px solid #3a86ff30}
+.s-dev{background:#ffd16618;color:var(--gold);border:0.5px solid #ffd16630}
+.s-done{background:#06d6a018;color:#06d6a0;border:0.5px solid #06d6a030}
+.sep{height:0.5px;background:var(--border);margin:0 2rem}
+</style>
+<h2 class="sr-only" style="position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0,0,0,0)">Maquette d'interface MGIZ — plateforme anime avec navigation, catalogue, fonctionnalités et roadmap</h2>
+
+<div class="nav">
+  <div class="nav-logo">MG<span>IZ</span></div>
+  <div class="nav-links">
+    <span class="nav-link">Catalogue</span>
+    <span class="nav-link">Saisons</span>
+    <span class="nav-link">Communauté</span>
+    <span class="nav-link">Watchlist</span>
+  </div>
+  <div class="nav-right">
+    <div class="notif-dot"></div>
+    <div style="width:30px;height:30px;border-radius:50%;background:#e6394620;border:0.5px solid #e6394640;display:flex;align-items:center;justify-content:center;font-size:12px;color:var(--accent);font-family:'Syne',sans-serif;font-weight:700;cursor:pointer">M</div>
+  </div>
+</div>
+
+<div class="hero">
+  <div class="hero-bg"></div>
+  <div class="hero-grid"></div>
+  <div class="hero-glow"></div>
+  <div class="hero-glow2"></div>
+  <div class="hero-content">
+    <div class="hero-sub">La plateforme anime de référence</div>
+    <div class="logo">MG<span>IZ</span></div>
+    <div class="hero-tags">
+      <span class="tag active">Shonen</span>
+      <span class="tag">Isekai</span>
+      <span class="tag">Seinen</span>
+      <span class="tag">Slice of Life</span>
+      <span class="tag">Action</span>
+      <span class="tag">Romance</span>
+      <span class="tag">Horreur</span>
+    </div>
+    <div class="hero-cta">
+      <button class="btn-primary">Découvrir →</button>
+      <button class="btn-sec">Ma Watchlist</button>
+    </div>
+  </div>
+</div>
+
+<div class="section">
+  <div class="stat-row">
+    <div class="stat"><div class="stat-val">12k+</div><div class="stat-label">Titres</div></div>
+    <div class="stat"><div class="stat-val">850k</div><div class="stat-label">Membres</div></div>
+    <div class="stat"><div class="stat-val">4.8★</div><div class="stat-label">Note moy.</div></div>
+    <div class="stat"><div class="stat-val">92%</div><div class="stat-label">Satisfaction</div></div>
+  </div>
+</div>
+
+<div class="sep"></div>
+
+<div class="section">
+  <div class="section-title">Tendances du moment</div>
+  <div class="anime-row">
+    <div class="anime-card"><div class="anime-thumb" style="background:linear-gradient(135deg,#1a0a2e,#3d0f2a)">🔥</div><div class="anime-info"><div class="anime-name">Attack on Titan</div><div class="anime-meta">Action · 87 ep</div><div class="score">★ 9.0</div></div></div>
+    <div class="anime-card"><div class="anime-thumb" style="background:linear-gradient(135deg,#0a1a2e,#0d3d6b)">⚔️</div><div class="anime-info"><div class="anime-name">Demon Slayer</div><div class="anime-meta">Shonen · 44 ep</div><div class="score">★ 8.7</div></div></div>
+    <div class="anime-card"><div class="anime-thumb" style="background:linear-gradient(135deg,#1a2e0a,#1e6b0d)">🌿</div><div class="anime-info"><div class="anime-name">Frieren</div><div class="anime-meta">Fantasy · 28 ep</div><div class="score">★ 9.3</div></div></div>
+    <div class="anime-card"><div class="anime-thumb" style="background:linear-gradient(135deg,#2e1a0a,#6b3d0d)">🎭</div><div class="anime-info"><div class="anime-name">Vinland Saga</div><div class="anime-meta">Seinen · 48 ep</div><div class="score">★ 8.8</div></div></div>
+    <div class="anime-card"><div class="anime-thumb" style="background:linear-gradient(135deg,#2e0a1a,#6b0d3d)">💫</div><div class="anime-info"><div class="anime-name">Re:Zero</div><div class="anime-meta">Isekai · 50 ep</div><div class="score">★ 8.4</div></div></div>
+  </div>
+</div>
+
+<div class="sep"></div>
+
+<div class="section">
+  <div class="section-title">Fonctionnalités clés</div>
+  <div class="features-grid">
+    <div class="feat"><span class="feat-icon">🤖</span><div class="feat-title">Reco IA</div><div class="feat-desc">Suggestions personnalisées basées sur ton historique</div><div class="feat-badge">IA</div></div>
+    <div class="feat"><span class="feat-icon">👥</span><div class="feat-title">Watch Party</div><div class="feat-desc">Regarde en synchronisé avec tes amis en live</div><div class="feat-badge">Social</div></div>
+    <div class="feat"><span class="feat-icon">📊</span><div class="feat-title">Stats Perso</div><div class="feat-desc">Temps regardé, genres préférés, progression</div></div>
+    <div class="feat"><span class="feat-icon">🔔</span><div class="feat-title">Alertes</div><div class="feat-desc">Notifs nouvel épisode et nouvelles saisons</div></div>
+    <div class="feat"><span class="feat-icon">🎮</span><div class="feat-title">Quiz Anime</div><div class="feat-desc">Défis et classements entre utilisateurs</div><div class="feat-badge">Fun</div></div>
+    <div class="feat"><span class="feat-icon">📝</span><div class="feat-title">Reviews</div><div class="feat-desc">Notes, avis et listes publiques partageables</div></div>
+  </div>
+</div>
+
+<div class="sep"></div>
+
+<div class="section">
+  <div class="section-title">Piliers du projet</div>
+  <div class="pillars">
+    <div class="pillar p1">
+      <div class="pillar-num">01</div>
+      <div class="pillar-icon">⚖️</div>
+      <div class="pillar-title">Légalité</div>
+      <ul class="pillar-items">
+        <li>Catalogue + liens légaux</li>
+        <li>Partenariats Crunchyroll</li>
+        <li>Pas de streaming illégal</li>
+      </ul>
+    </div>
+    <div class="pillar p2">
+      <div class="pillar-num">02</div>
+      <div class="pillar-icon">⚡</div>
+      <div class="pillar-title">Performance</div>
+      <ul class="pillar-items">
+        <li>CDN global pour les médias</li>
+        <li>Chargement &lt; 2 secondes</li>
+        <li>Mobile-first design</li>
+      </ul>
+    </div>
+    <div class="pillar p3">
+      <div class="pillar-num">03</div>
+      <div class="pillar-icon">🌐</div>
+      <div class="pillar-title">Communauté</div>
+      <ul class="pillar-items">
+        <li>Profils utilisateurs riches</li>
+        <li>Forums et discussions</li>
+        <li>Events saisonniers</li>
+      </ul>
+    </div>
+    <div class="pillar p4">
+      <div class="pillar-num">04</div>
+      <div class="pillar-icon">🧠</div>
+      <div class="pillar-title">Intelligence</div>
+      <ul class="pillar-items">
+        <li>Moteur de reco IA</li>
+        <li>Tendances en temps réel</li>
+        <li>Filtres avancés</li>
+      </ul>
+    </div>
+  </div>
+</div>
+
+<div class="sep"></div>
+
+<div class="section" style="padding-bottom:2rem">
+  <div class="section-title">Roadmap</div>
+  <div class="roadmap">
+    <div class="rm-item"><span class="rm-phase">Phase 1</span><span class="rm-desc">Catalogue + recherche + fiches anime</span><span class="rm-status s-done">Priorité 1</span></div>
+    <div class="rm-item"><span class="rm-phase">Phase 2</span><span class="rm-desc">Comptes utilisateurs · watchlists · notes</span><span class="rm-status s-done">Priorité 1</span></div>
+    <div class="rm-item"><span class="rm-phase">Phase 3</span><span class="rm-desc">Moteur de recommandations IA</span><span class="rm-status s-dev">Priorité 2</span></div>
+    <div class="rm-item"><span class="rm-phase">Phase 4</span><span class="rm-desc">Communauté · forums · reviews</span><span class="rm-status s-dev">Priorité 2</span></div>
+    <div class="rm-item"><span class="rm-phase">Phase 5</span><span class="rm-desc">Watch Party · quiz · stats avancées</span><span class="rm-status s-plan">Priorité 3</span></div>
+  </div>
+</div>
